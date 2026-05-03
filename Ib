@@ -1,0 +1,27 @@
+local Sentry = nil -- ตัวแปรสำหรับเก็บป้อมปืนที่สร้างขึ้น
+
+-- ฟังก์ชันสำหรับสร้างป้อมปืน
+function BuildSentry()
+    if Sentry == nil then
+        -- ใส่โค้ดสร้างโมเดลป้อมปืนของคุณตรงนี้
+        Sentry = Instance.new("Part") -- สมมติว่าเป็น Part
+        Sentry.Name = "SentryGun"
+        Sentry.Parent = game.Workspace
+        -- กำหนดตำแหน่งป้อมให้ใกล้กับตัวเรา
+        Sentry.Position = game.Players.LocalPlayer.Character.HumanoidRootPart.Position + Vector3.new(0, 0, 5)
+        print("สร้างป้อมปืนแล้ว!")
+    else
+        print("คุณมีป้อมปืนอยู่แล้ว!")
+    end
+end
+
+-- ฟังก์ชันสำหรับทำลายป้อมปืน
+function DestroySentry()
+    if Sentry ~= nil then
+        Sentry:Destroy()
+        Sentry = nil -- คืนค่าเป็น nil เพื่อให้สร้างใหม่ได้
+        print("ทำลายป้อมปืนแล้ว!")
+    else
+        print("ไม่มีป้อมปืนให้ทำลาย")
+    end
+end
